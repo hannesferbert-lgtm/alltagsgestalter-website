@@ -1,0 +1,6 @@
+# Broschueren nur ueber das Anforderungsformular verlinkt:
+# kein Verzeichnis-Listing, nicht in Suchmaschinen aufnehmen.
+Options -Indexes
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>

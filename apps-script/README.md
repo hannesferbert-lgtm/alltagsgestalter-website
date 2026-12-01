@@ -47,6 +47,7 @@ garantiert. Der frühere Versuch mit `openById('14bEf…')` scheiterte an
 |---|---|---|
 | Kontaktformular (`/#kontakt`) | frei wählbar (Dropdown) | – |
 | Event-Anmelde-Modal (`veranstaltungen`) | **fix `"Event-Anmeldung"`** | `betreff` (Kurzname, z. B. `"Kaffee-Nachmittag 28.10."`), `eventName` (voller Titel + Datum), `personen` (`1`/`2`/`3`/`4+`). Termin, Personenzahl & Anmerkung stehen außerdem in `nachricht` (Spalte J). |
+| Broschüren-Formular (`/ratgeber/pflegezuschuesse-2026`) | **fix `"Broschüre Pflegezuschüsse 2026"`** | `updates` (true/false, Info-Mail zur Pflegereform gewünscht; steht auch in `nachricht`), `downloadUrl` (setzt der PHP-Proxy, nicht das Frontend). |
 
 Die Zuordnung im Sheet läuft über Spalte D (`Anfrage-Typ`). `betreff`,
 `eventName` und `personen` landen **nicht** in eigenen Spalten – sie
@@ -58,6 +59,14 @@ dienen nur der Bestätigungs-Mail. Wer sie im Sheet will, ergänzt
 2. Bestätigungs-Mail an den Anmelder (`sendEventConfirmation_`, nur wenn
    eine E-Mail-Adresse angegeben wurde) mit Termin, Name und Personenzahl.
    Die Antwort enthält dann zusätzlich `"confirm": true`.
+
+**Broschüren-Anforderung:** Beginnt `anfrageTyp` mit „Broschüre“ und ist
+eine E-Mail angegeben, schickt `sendBrochureMail_` den Download-Link an den
+Anforderer (Antwort dann `"confirm": true`). Der Link kommt aus `downloadUrl`
+und muss mit `https://die-alltagsgestalter.de/downloads/` beginnen. Die
+Zuordnung Broschüre → PDF steht im Proxy (`$brochures` in
+`api/send-to-apps-script.php`); der Proxy gibt den Link nach erfolgreicher
+Weiterleitung auch ans Frontend zurück (`download`).
 
 ## Fallback
 

@@ -103,6 +103,17 @@ function doPost(e) {
     } catch (confErr) {}
   }
 
+  // Broschueren-Anforderung: Download-Link per Mail an den Anforderer.
+  // Die URL setzt der PHP-Proxy (downloadUrl), nicht das Frontend.
+  var downloadUrl = str_(payload.downloadUrl);
+  if (str_(payload.anfrageTyp).indexOf('Broschüre') === 0 && email &&
+      downloadUrl.indexOf('https://die-alltagsgestalter.de/downloads/') === 0) {
+    try {
+      sendBrochureMail_(payload, vorname, nachname, email, downloadUrl);
+      confirmOk = true;
+    } catch (brErr) {}
+  }
+
   if (sheetOk || mailOk) {
     return jsonOut_({ ok: true, leadId: leadId, sheet: sheetOk, mail: mailOk, confirm: confirmOk, sheetError: sheetError });
   }
@@ -134,6 +145,35 @@ function sendEventConfirmation_(payload, vorname, nachname, email) {
       '',
       'Herzliche Grüße',
       'Ihre Alltagsgestalter'
+    ].join('\n')
+  });
+}
+
+function sendBrochureMail_(payload, vorname, nachname, email, downloadUrl) {
+  var titel = str_(payload.anfrageTyp).replace(/^Broschüre\s*/, '') || 'Broschüre';
+  var anrede = (vorname || nachname)
+    ? 'Guten Tag ' + (vorname ? vorname + ' ' : '') + nachname + ','
+    : 'Guten Tag,';
+  MailApp.sendEmail({
+    to: email,
+    subject: 'Ihre Broschüre: ' + titel,
+    name: 'die ALLTAGSGESTALTER',
+    replyTo: NOTIFY_EMAIL,
+    body: [
+      anrede,
+      '',
+      'vielen Dank für Ihr Interesse! Hier können Sie unsere Broschüre „' + titel + '“ herunterladen:',
+      '',
+      downloadUrl,
+      '',
+      'Sie haben Fragen zu Pflegegrad, Entlastungsbetrag oder zur Pflegereform 2027?',
+      'Antworten Sie einfach auf diese E-Mail oder rufen Sie uns an: 0151 20147853.',
+      'Das Erstgespräch ist kostenfrei.',
+      '',
+      'Herzliche Grüße',
+      'Hannes Ferbert',
+      'Die Alltagsgestalter · Katharinenstraße 15 · 01099 Dresden',
+      'https://die-alltagsgestalter.de'
     ].join('\n')
   });
 }

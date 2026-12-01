@@ -2955,3 +2955,22 @@
   .ratgeber-card h2, .ratgeber-page h1, .ratgeber-page .article-body h2 { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
   /* Startseiten-Teaser: Button so gross wie die uebrigen Buttons der Startseite */
   #ratgeber-teaser .ratgeber-card .read-link { padding: 0.95rem 1.7rem; }
+  /* Broschuere Pflegezuschuesse: Landingpage mit Anforderungsformular */
+  .brochure-intro .ratgeber-meta { margin-top: 0.8rem; }
+  .brochure-intro .pill { display: inline-block; margin-bottom: 0.9rem; }
+  .brochure-lead { margin-top: 1.25rem; color: var(--color-text-soft); max-width: 60ch; }
+  .brochure-preview { margin-top: 1.75rem; display: grid; grid-template-columns: 9.5rem 1fr; gap: 1.5rem; align-items: start; }
+  .brochure-cover { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--color-border); box-shadow: var(--shadow-soft); background: var(--color-surface); }
+  .brochure-list-title { font-size: 1.15rem; color: var(--color-text); }
+  .brochure-list { margin-top: 0.7rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.95rem; }
+  .brochure-list li { position: relative; padding-left: 1.5rem; }
+  .brochure-list li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--color-violett); }
+  .brochure-form-head h2 { font-size: var(--font-size-h3); line-height: 1.25; }
+  .brochure-form-head p { margin-top: 0.5rem; color: var(--color-text-soft); font-size: 0.95rem; }
+  .contact-feedback .btn { margin-top: 0.75rem; color: #fff; text-decoration: none; }
+  @media (max-width: 480px) {
+    .brochure-preview { grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+  }
+  /* Broschueren-Karte im Ratgeber: volle Breite unter dem Top-Artikel */
+  .ratgeber-card-brochure { grid-column: 1 / -1; }
+  .ratgeber-card-brochure > p { max-width: 70ch; }
