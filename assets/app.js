@@ -1164,6 +1164,77 @@ try {
           });
         })();
 
+        // ---------- Broschueren-Anforderung (Lead-Formular) ----------
+        // Sendet mit anfrageTyp = data-brochure an den Proxy. Der liefert bei
+        // Erfolg den Download-Link (download) zurueck, die Datei-URL steht
+        // also nicht im Seitenquelltext. Das Apps Script schickt den Link
+        // zusaetzlich per Mail (confirm: true).
+        (function brochureForm() {
+          var form = document.getElementById('brochureForm');
+          if (!form) return;
+
+          var feedback = form.querySelector('.contact-feedback');
+          var submitBtn = form.querySelector('.contact-submit');
+          var brochure = form.getAttribute('data-brochure') || 'Broschüre';
+
+          function fallback() {
+            submitBtn.disabled = false;
+            var href = 'mailto:hannes.ferbert@alltagsgestalter.de?subject=' +
+              encodeURIComponent('Bitte senden Sie mir die ' + brochure);
+            setFormFeedback(feedback, 'error',
+              'Das Formular ließ sich gerade nicht senden. Schreiben Sie uns kurz ' +
+              '<a href="' + href + '">per E-Mail</a>, dann schicken wir Ihnen die Broschüre zu. ' +
+              'Oder rufen Sie an: <a href="tel:+4915120147853">0151 20147853</a>.');
+          }
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var d = {
+              anfrageTyp: brochure,
+              vorname: form.vorname.value.trim(),
+              nachname: form.nachname.value.trim(),
+              telefon: form.telefon.value.trim(),
+              email: form.email.value.trim(),
+              nachricht: brochure + ' angefordert. Info-Mail zur Pflegereform 2027: ' +
+                (form.updates.checked ? 'ja' : 'nein'),
+              updates: form.updates.checked,
+              company: form.company.value // Honeypot
+            };
+
+            if (!d.nachname) {
+              setFormFeedback(feedback, 'error', 'Bitte geben Sie Ihren Nachnamen an.');
+              form.nachname.focus();
+              return;
+            }
+            if (!d.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
+              setFormFeedback(feedback, 'error', 'Bitte geben Sie eine gültige E-Mail-Adresse an.');
+              form.email.focus();
+              return;
+            }
+            if (!form.consent.checked) {
+              setFormFeedback(feedback, 'error', 'Bitte bestätigen Sie die Einverständniserklärung.');
+              return;
+            }
+
+            submitBtn.disabled = true;
+            setFormFeedback(feedback, 'pending', 'Wird gesendet …');
+
+            postToAppsScript(d).then(function (res) {
+              if (res && res.ok && res.download) {
+                form.reset();
+                submitBtn.disabled = false;
+                setFormFeedback(feedback, 'success',
+                  'Vielen Dank! Hier ist Ihre Broschüre.' +
+                  (res.confirm ? ' Den Link haben wir Ihnen zusätzlich per E-Mail geschickt.' : '') +
+                  '<br><a class="btn btn-primary" href="' + res.download + '" download>' +
+                  'PDF herunterladen</a>');
+              } else {
+                fallback();
+              }
+            }).catch(fallback);
+          });
+        })();
+
         // ---------- Event-Anmelde-Modal ----------
         // Wird aus dem Veranstaltungs-Teaser bzw. dem Termine-Panel heraus
         // geoeffnet (window.AGEventSignup). Sendet mit festem

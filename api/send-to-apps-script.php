@@ -280,6 +280,17 @@ try {
     if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Die E-Mail-Adresse ist ungültig.';
     }
+
+    // Broschueren-Anforderung: E-Mail ist Pflicht, der Download-Link wird
+    // erst nach erfolgreicher Weiterleitung zurueckgegeben (siehe Schritt 9).
+    $brochures = [
+        'Broschüre Pflegezuschüsse 2026' => '/downloads/pflegezuschuesse-2026-7707f160f0.pdf',
+    ];
+    $anfrageTyp = trim((string) ($data['anfrageTyp'] ?? ''));
+    $brochureUrl = $brochures[$anfrageTyp] ?? null;
+    if ($brochureUrl !== null && $email === '') {
+        $errors[] = 'Bitte geben Sie Ihre E-Mail-Adresse an.';
+    }
     if ($errors) {
         respond(422, ['ok' => false, 'error' => implode(' ', $errors)]);
     }
@@ -298,6 +309,11 @@ try {
         // Arrays/verschachtelte Objekte werden verworfen
     }
     unset($forward['company']); // Honeypot nicht weiterreichen
+    unset($forward['downloadUrl']);
+    if ($brochureUrl !== null) {
+        // Fuer die Bestaetigungs-Mail mit Download-Link (Apps Script)
+        $forward['downloadUrl'] = 'https://die-alltagsgestalter.de' . $brochureUrl;
+    }
 
     // --- 8. Ziel-URL plausibel? -----------------------------------
     if (strpos($appsScriptUrl, 'https://script.google.com/') !== 0) {
@@ -317,6 +333,9 @@ try {
         $s = strtolower((string) ($upstream['status'] ?? $upstream['result'] ?? ''));
         $isOk = (($upstream['ok'] ?? null) === true) || $s === 'success' || $s === 'ok';
         $upstream['ok'] = $isOk;
+        if ($isOk && $brochureUrl !== null) {
+            $upstream['download'] = $brochureUrl;
+        }
         respond($isOk ? 200 : 502, $upstream);
     }
 
