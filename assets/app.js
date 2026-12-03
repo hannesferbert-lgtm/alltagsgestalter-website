@@ -547,6 +547,10 @@ try {
           var activeModal = null;
           var activeTrigger = null;
           var inertKids = [];
+          // Scroll-Position beim Oeffnen merken, damit die Seite beim Schliessen
+          // exakt dort bleibt (sonst springt sie zum "Im Detail enthalten"-Button,
+          // wenn das Pop-up per Klick auf die Kachel geoeffnet wurde).
+          var savedScrollY = null;
 
           function focusableIn(root) {
             return Array.prototype.slice.call(root.querySelectorAll(FOCUSABLE)).filter(function (el) {
@@ -604,6 +608,7 @@ try {
               || document.querySelector('.service-more-trigger[data-modal-open="' + id + '"]')
               || document.querySelector('[data-modal-open="' + id + '"]')
               || null;
+            savedScrollY = window.pageYOffset;
             modal.hidden = false;
             modal.setAttribute('aria-hidden', 'false');
             document.body.classList.add('modal-open');
@@ -615,7 +620,7 @@ try {
             document.addEventListener('keydown', onKeydown, true);
           }
 
-          function closeModal() {
+          function closeModal(navigating) {
             if (!activeModal) return;
             var modal = activeModal;
             var trigger = activeTrigger;
@@ -630,7 +635,16 @@ try {
             // "Zurueck zur Uebersicht" landen alle hier).
             if (trigger && typeof trigger.focus === 'function') {
               trigger.setAttribute('aria-expanded', 'false');
-              trigger.focus();
+              try { trigger.focus({ preventScroll: true }); } catch (err) { trigger.focus(); }
+            }
+            var y = savedScrollY;
+            savedScrollY = null;
+            // Fuehrt der Klick zu einem Link-Ziel (z. B. #kontakt), springt der
+            // Browser selbst dorthin – dann die alte Position nicht wiederherstellen.
+            if (y !== null && !navigating) {
+              // 'instant' umgeht das globale scroll-behavior: smooth.
+              try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+              catch (err) { window.scrollTo(0, y); }
             }
           }
 
@@ -652,8 +666,9 @@ try {
               if (!closer) return;
               // Ein echter Link (z. B. der CTA-Button) darf nach dem Schließen
               // noch zu seinem Ziel navigieren – deshalb hier kein preventDefault.
-              if (!(closer.tagName === 'A' && closer.getAttribute('href'))) e.preventDefault();
-              closeModal();
+              var isLink = closer.tagName === 'A' && closer.getAttribute('href');
+              if (!isLink) e.preventDefault();
+              closeModal(!!isLink);
             });
           });
 
@@ -738,7 +753,7 @@ try {
           var state = { who: null, moods: [], mainId: null, pg: null };
 
           function iconFor(persona) {
-            return '<img src="charaktere/' + persona.id + '.svg" alt="">';
+            return '<img src="/charaktere/' + persona.id + '.svg" alt="">';
           }
 
           function showPanel(step) {
@@ -818,7 +833,7 @@ try {
               btn.type = 'button';
               btn.className = 'profile-option profile-option-type';
               btn.setAttribute('data-persona', id);
-              btn.innerHTML = '<img class="profile-option-emoji" src="charaktere/' + id + '.svg" alt="" aria-hidden="true">' +
+              btn.innerHTML = '<img class="profile-option-emoji" src="/charaktere/' + id + '.svg" alt="" aria-hidden="true">' +
                 '<span class="profile-option-text"><strong>' + p.label + '</strong><span class="profile-option-sub">' + p.tagline + '</span></span>';
               typeOptions.appendChild(btn);
             });

@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://die-alltagsgestalter.de/</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://die-alltagsgestalter.de/ueber-uns</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://die-alltagsgestalter.de/</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://die-alltagsgestalter.de/ueber-uns</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://die-alltagsgestalter.de/entlastungsbetrag</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://die-alltagsgestalter.de/leistungen/zuhause-wohlbefinden</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://die-alltagsgestalter.de/leistungen/zeit-begleitung</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://die-alltagsgestalter.de/leistungen/leben-aktivitaet</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://die-alltagsgestalter.de/leistungen/genuss-ernaehrung</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://die-alltagsgestalter.de/einzugsgebiet</loc><lastmod>2026-10-21</lastmod></url>
   <url><loc>https://die-alltagsgestalter.de/ratgeber</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://die-alltagsgestalter.de/ratgeber/pflegezuschuesse-2026</loc><lastmod>2026-12-01</lastmod></url>
@@ -11,7 +15,7 @@
   <url><loc>https://die-alltagsgestalter.de/ratgeber/begleit-und-fahrdienste</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://die-alltagsgestalter.de/ratgeber/karottenkuchen-zuckerfrei</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://die-alltagsgestalter.de/veranstaltungen</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://die-alltagsgestalter.de/alltagsbetreuung-hellerau</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://die-alltagsgestalter.de/alltagsbetreuung-klotzsche</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://die-alltagsgestalter.de/alltagsbetreuung-weixdorf</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://die-alltagsgestalter.de/alltagsbetreuung-hellerau</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://die-alltagsgestalter.de/alltagsbetreuung-klotzsche</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://die-alltagsgestalter.de/alltagsbetreuung-weixdorf</loc><lastmod>2026-11-27</lastmod></url>
 </urlset>
