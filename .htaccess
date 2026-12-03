@@ -1,6 +1,18 @@
 # Saubere URLs ohne .html-Endung
 RewriteEngine On
 
+# Eigene Fehlerseite fuer nicht vorhandene Adressen
+ErrorDocument 404 /404.html
+
+# Schraegstrich am Ende entfernen (/ueber-uns/ -> /ueber-uns), ausser bei echten Ordnern
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Startseite nur unter / erreichbar (/index und /index.html -> /)
+# (nur bei echtem Aufruf, nicht beim internen DirectoryIndex -> sonst Endlosschleife)
+RewriteCond %{THE_REQUEST} \s/+index(\.html)?[\s?] [NC]
+RewriteRule ^ / [R=301,L]
+
 # /meine-geschichte.html -> /ueber-uns (alte URL dauerhaft umgeleitet)
 RewriteRule ^meine-geschichte\.html?$ /ueber-uns [R=301,L]
 
@@ -12,6 +24,12 @@ RewriteRule ^kulinarisches-erbe(\.html)?/?$ / [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+ratgeber-([a-z0-9-]+)(\.html)?[\s?/] [NC]
 RewriteRule ^ /ratgeber/%1 [R=301,L]
 RewriteRule ^ratgeber/([a-z0-9-]+)/?$ ratgeber-$1.html [L]
+
+# Leistungs-Unterseiten: /leistungen/<bereich> -> leistung-<bereich>.html (intern)
+# Direktaufrufe der Datei (/leistung-<bereich> oder .html) dauerhaft auf die schoene URL
+RewriteCond %{THE_REQUEST} \s/+leistung-([a-z0-9-]+)(\.html)?[\s?/] [NC]
+RewriteRule ^ /leistungen/%1 [R=301,L]
+RewriteRule ^leistungen/([a-z0-9-]+)/?$ leistung-$1.html [L]
 
 # Direktaufruf einer .html-Datei auf die schoene URL umleiten
 RewriteCond %{THE_REQUEST} \s/+([^.\s?]+)\.html[\s?] [NC]
