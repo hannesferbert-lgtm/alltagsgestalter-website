@@ -4,6 +4,7 @@
 //   id           eindeutiger Kurzname, nur intern (erscheint nirgends im Text)
 //   categories   ein oder mehrere Filter: 'geselligkeit', 'vortraege', 'aktivitaet'
 //   dateISO      Datum als 'JJJJ-MM-TT' (wird zum zeitlichen Sortieren benutzt)
+//                Vergangene Termine (vor heute) blenden sich automatisch aus.
 //   day / month  wie das Datum im runden Lila-Badge angezeigt wird, z. B. '28' / 'Okt'
 //   title        Titel der Veranstaltung
 //   highlight    kurzer Zusatz-Satz, kann leer bleiben: ''
@@ -962,7 +963,10 @@ try {
           }
 
           function renderList(filter) {
+            var now = new Date();
+            var todayISO = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
             var items = ALLTAGSGESTALTER_EVENTS
+              .filter(function (evt) { return evt.dateISO >= todayISO; })
               .filter(function (evt) { return filter === 'all' || evt.categories.indexOf(filter) !== -1; })
               .slice()
               .sort(function (a, b) { return a.dateISO < b.dateISO ? -1 : a.dateISO > b.dateISO ? 1 : 0; });
@@ -972,7 +976,7 @@ try {
             if (!items.length) {
               var empty = document.createElement('p');
               empty.className = 'events-empty';
-              empty.textContent = 'Aktuell keine Termine in dieser Kategorie.';
+              empty.textContent = filter === 'all' ? 'Aktuell sind keine Termine geplant. Neue Termine folgen in Kürze.' : 'Aktuell keine Termine in dieser Kategorie.';
               list.appendChild(empty);
               return;
             }
